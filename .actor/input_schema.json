@@ -1,0 +1,95 @@
+{
+  "title": "MENA E-Commerce SEO, Tracking & AI Auditor Input",
+  "description": "Configure one or more public storefront/website URLs (up to 200) and optional crawl/AI readiness checks.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Store / Website URLs",
+      "type": "array",
+      "description": "Public HTTP/HTTPS URLs to audit (single storefront or bulk list). Private/internal IPs and non-HTTP schemes are rejected for security.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://ahmed-abdelhamed.com/"
+        }
+      ]
+    },
+    "maxUrls": {
+      "title": "Maximum URLs to audit",
+      "type": "integer",
+      "description": "Upper limit on how many unique URLs from startUrls will be processed in this run (1–200).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200,
+      "editor": "number"
+    },
+    "checkRobotsAndSitemap": {
+      "title": "Check robots.txt & XML sitemap",
+      "type": "boolean",
+      "description": "Fetch /robots.txt (cached once per origin), inspect AI bot rules, and locate/count entries in the XML sitemap.",
+      "default": true,
+      "sectionCaption": "Audit Modules",
+      "sectionDescription": "Toggle optional network checks. Host-level files are cached once per origin."
+    },
+    "checkAiReadiness": {
+      "title": "Check AI readiness files",
+      "type": "boolean",
+      "description": "Check /llms.txt, /llms-full.txt, and /.well-known/mcp/server-card.json on each audited origin.",
+      "default": true
+    },
+    "checkMarkdownNegotiation": {
+      "title": "Check Accept: text/markdown",
+      "type": "boolean",
+      "description": "Send a lightweight request with Accept: text/markdown to the audited URL to test Markdown content negotiation.",
+      "default": true
+    },
+    "checkLlmsLinksSample": {
+      "title": "Sample /llms.txt links",
+      "type": "integer",
+      "description": "Optional: verify up to N public HTTP/HTTPS links listed inside /llms.txt to catch broken links (0 disables link checking for faster runs).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 20,
+      "editor": "number"
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt Disallow rules",
+      "type": "boolean",
+      "description": "When enabled, URLs disallowed for MENAStoreAuditor or * in /robots.txt are skipped cleanly (auditStatus: robots_disallowed).",
+      "default": true,
+      "sectionCaption": "Politeness & Networking",
+      "sectionDescription": "Control concurrency, per-host delay, and request timeout."
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "Maximum number of URLs audited concurrently across different hosts (1–5).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5,
+      "editor": "number"
+    },
+    "delayBetweenRequestsMs": {
+      "title": "Delay between requests per host (ms)",
+      "type": "integer",
+      "description": "Minimum polite delay between consecutive HTTP requests to the same host (100–10000 ms).",
+      "default": 500,
+      "minimum": 100,
+      "maximum": 10000,
+      "editor": "number"
+    },
+    "timeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "Timeout applied to each individual HTTP request (3000–30000 ms).",
+      "default": 15000,
+      "minimum": 3000,
+      "maximum": 30000,
+      "editor": "number"
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

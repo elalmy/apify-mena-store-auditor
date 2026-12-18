@@ -1,0 +1,245 @@
+{
+  "name": "Weekly MENA Store SEO, Tracking & AI Audit (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                0
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Weekly Schedule (Sunday 09:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "store-urls",
+              "name": "startUrls",
+              "value": "=[{\"url\":\"https://example-store-1.com/\"},{\"url\":\"https://example-store-2.com/\"}]",
+              "type": "array"
+            },
+            {
+              "id": "alert-threshold",
+              "name": "minScoreThreshold",
+              "value": 70,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Configure Stores & Threshold",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/elalmy~mena-store-seo-ai-auditor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": {{ JSON.stringify($json.startUrls) }},\n  \"maxUrls\": 50,\n  \"checkRobotsAndSitemap\": true,\n  \"checkAiReadiness\": true,\n  \"checkMarkdownNegotiation\": true,\n  \"checkLlmsLinksSample\": 5,\n  \"respectRobotsTxt\": true,\n  \"maxConcurrency\": 2,\n  \"delayBetweenRequestsMs\": 500,\n  \"timeoutMs\": 15000\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Run Apify MENA Store Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        690,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_N8N_CREDENTIAL_ID",
+          "name": "Apify API Bearer Header (Authorization: Bearer <TOKEN>)"
+        }
+      },
+      "notes": "Create an HTTP Header Auth credential in n8n with Name: Authorization and Value: Bearer YOUR_APIFY_TOKEN. Replace elalmy in the URL if you forked the Actor under a different Apify username."
+    },
+    {
+      "parameters": {
+        "jsCode": "const threshold = $('Configure Stores & Threshold').first().json.minScoreThreshold ?? 70;\nconst results = $input.all().map((item) => item.json);\n\nconst alerts = results.filter(\n  (r) => r.auditStatus !== 'ok' || (typeof r.overallScore === 'number' && r.overallScore < threshold)\n);\n\nconst lines = results.map((r) => {\n  if (r.auditStatus !== 'ok') {\n    return `- ${r.inputUrl} | STATUS: ${r.auditStatus} | ${r.errorMessage || 'Failed'}`;\n  }\n  return `- ${r.finalUrl} (${r.platform}) | Overall: ${r.overallScore}/100 (SEO ${r.seoScore}, RTL ${r.localizationScore}, Tracking ${r.trackingScore}, AI ${r.aiReadinessScore}) | ${r.topIssuesSummary}`;\n});\n\nreturn [\n  {\n    json: {\n      runDate: new Date().toISOString(),\n      threshold,\n      totalAudited: results.length,\n      alertCount: alerts.length,\n      needsAlert: alerts.length > 0,\n      reportText: `Weekly MENA Store Audit Report\\nAudited: ${results.length} | Alerts (<${threshold} or failed): ${alerts.length}\\n\\n${lines.join('\\n')}`,\n      alerts,\n    },\n  },\n];"
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Summarize & Flag Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "needs-alert-check",
+              "leftValue": "={{ $json.needsAlert }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Any Store Below Threshold?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.example.com/replace-with-your-webhook-url",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.reportText) }},\n  \"alertCount\": {{ $json.alertCount }},\n  \"totalAudited\": {{ $json.totalAudited }}\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Send Alert Webhook (Placeholder)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        200
+      ],
+      "disabled": true,
+      "notes": "Replace the placeholder URL with your Slack, Discord, Telegram, or email notification node, then enable this node."
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0007-4000-8000-000000000007",
+      "name": "All Stores Healthy",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule (Sunday 09:00)": {
+      "main": [
+        [
+          {
+            "node": "Configure Stores & Threshold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Stores & Threshold": {
+      "main": [
+        [
+          {
+            "node": "Run Apify MENA Store Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify MENA Store Auditor": {
+      "main": [
+        [
+          {
+            "node": "Summarize & Flag Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize & Flag Alerts": {
+      "main": [
+        [
+          {
+            "node": "Any Store Below Threshold?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Store Below Threshold?": {
+      "main": [
+        [
+          {
+            "node": "Send Alert Webhook (Placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All Stores Healthy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

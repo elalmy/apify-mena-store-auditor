@@ -1,0 +1,23 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MENA E-Commerce SEO, Tracking & AI Auditor Output",
+  "description": "Links to the overview dataset view, full dataset items, and the JSON run summary record.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Overview Table (Dataset View)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Full Audit Results (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (OUTPUT)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

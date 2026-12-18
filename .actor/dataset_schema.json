@@ -1,0 +1,518 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "auditedAt": {
+        "type": "string",
+        "description": "ISO 8601 timestamp when the URL audit finished."
+      },
+      "inputUrl": {
+        "type": "string",
+        "description": "Original URL supplied in startUrls."
+      },
+      "finalUrl": {
+        "type": ["string", "null"],
+        "description": "Final resolved URL after following safe HTTP redirects."
+      },
+      "auditStatus": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "blocked",
+          "rate_limited",
+          "http_error",
+          "invalid_url",
+          "ssrf_blocked",
+          "robots_disallowed",
+          "timeout",
+          "error"
+        ],
+        "description": "Outcome status of auditing this URL."
+      },
+      "errorMessage": {
+        "type": ["string", "null"],
+        "description": "Error or skip explanation when auditStatus is not ok."
+      },
+      "httpStatus": {
+        "type": ["integer", "null"],
+        "description": "Final HTTP status code returned for the audited URL."
+      },
+      "redirectHops": {
+        "type": "integer",
+        "description": "Number of HTTP redirect hops followed."
+      },
+      "redirectChain": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Ordered list of URLs visited including the initial and final URL."
+      },
+      "isHttps": {
+        "type": "boolean",
+        "description": "Whether the final URL uses HTTPS."
+      },
+      "ttfbMs": {
+        "type": ["integer", "null"],
+        "description": "Measured time to first byte (headers received) in milliseconds."
+      },
+      "htmlSizeBytes": {
+        "type": ["integer", "null"],
+        "description": "Size of the decoded HTML response body in bytes (capped at 5 MB)."
+      },
+      "contentType": {
+        "type": ["string", "null"],
+        "description": "HTTP Content-Type response header."
+      },
+      "contentEncoding": {
+        "type": ["string", "null"],
+        "description": "HTTP Content-Encoding response header (e.g., br, gzip)."
+      },
+      "cacheControl": {
+        "type": ["string", "null"],
+        "description": "HTTP Cache-Control response header."
+      },
+      "xRobotsTag": {
+        "type": ["string", "null"],
+        "description": "HTTP X-Robots-Tag response header if present."
+      },
+      "robotsAllowed": {
+        "type": ["boolean", "null"],
+        "description": "Whether /robots.txt allows fetching this URL (null if not checked or unavailable)."
+      },
+      "platform": {
+        "type": "string",
+        "enum": [
+          "salla",
+          "zid",
+          "woocommerce",
+          "wordpress",
+          "shopify",
+          "easyorders",
+          "youcan",
+          "magento",
+          "opencart",
+          "expandcart",
+          "unknown"
+        ],
+        "description": "Detected e-commerce or CMS platform."
+      },
+      "platformConfidence": {
+        "type": "string",
+        "enum": ["high", "medium", "low"],
+        "description": "Confidence level for the detected platform."
+      },
+      "platformSignals": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Evidence signals found in HTML, URLs, or headers that identified the platform."
+      },
+      "overallScore": {
+        "type": ["integer", "null"],
+        "description": "Weighted 0–100 overall readiness score (null when auditStatus is not ok)."
+      },
+      "seoScore": {
+        "type": ["integer", "null"],
+        "description": "0–100 technical SEO, meta, Schema, and performance sub-score."
+      },
+      "localizationScore": {
+        "type": ["integer", "null"],
+        "description": "0–100 MENA / Arabic RTL and localization sub-score."
+      },
+      "trackingScore": {
+        "type": ["integer", "null"],
+        "description": "0–100 analytics and ad tracking hygiene sub-score."
+      },
+      "aiReadinessScore": {
+        "type": ["integer", "null"],
+        "description": "0–100 AI and crawl readiness sub-score."
+      },
+      "htmlLang": {
+        "type": ["string", "null"],
+        "description": "Value of the html lang attribute."
+      },
+      "htmlDir": {
+        "type": ["string", "null"],
+        "description": "Value of the html dir attribute."
+      },
+      "hasArabicContent": {
+        "type": "boolean",
+        "description": "Whether visible text contains at least 20 Arabic Unicode characters."
+      },
+      "rtlMismatch": {
+        "type": "boolean",
+        "description": "True if Arabic content lacks dir=rtl or non-Arabic content sets dir=rtl."
+      },
+      "langMismatch": {
+        "type": "boolean",
+        "description": "True if Arabic content has a missing or non-Arabic lang attribute."
+      },
+      "hreflangCount": {
+        "type": "integer",
+        "description": "Number of rel=alternate hreflang link tags found."
+      },
+      "title": {
+        "type": ["string", "null"],
+        "description": "Trimmed HTML title element text."
+      },
+      "titleLength": {
+        "type": "integer",
+        "description": "Character length of the HTML title."
+      },
+      "metaDescriptionLength": {
+        "type": "integer",
+        "description": "Character length of the meta description."
+      },
+      "isNoindex": {
+        "type": "boolean",
+        "description": "Whether meta robots or X-Robots-Tag specifies noindex."
+      },
+      "canonical": {
+        "type": ["string", "null"],
+        "description": "Href value of the canonical link tag."
+      },
+      "canonicalMissing": {
+        "type": "boolean",
+        "description": "True if no canonical link tag is present."
+      },
+      "canonicalMatchesFinalUrl": {
+        "type": ["boolean", "null"],
+        "description": "Whether the normalized canonical URL matches the normalized final URL."
+      },
+      "h1Count": {
+        "type": "integer",
+        "description": "Number of H1 elements on the page."
+      },
+      "hasHeadingSkip": {
+        "type": "boolean",
+        "description": "True if heading levels skip a rank (e.g., H1 directly to H3)."
+      },
+      "totalImages": {
+        "type": "integer",
+        "description": "Total img elements found in HTML."
+      },
+      "missingAltCount": {
+        "type": "integer",
+        "description": "Number of img elements missing the alt attribute entirely."
+      },
+      "hasOgImage": {
+        "type": "boolean",
+        "description": "Whether a non-empty og:image meta tag is present."
+      },
+      "jsonLdCount": {
+        "type": "integer",
+        "description": "Number of script[type=application/ld+json] blocks found."
+      },
+      "jsonLdInvalidCount": {
+        "type": "integer",
+        "description": "Number of JSON-LD blocks that failed JSON.parse."
+      },
+      "schemaTypes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique Schema.org @type values extracted from valid JSON-LD blocks."
+      },
+      "hasMetaPixel": {
+        "type": "boolean",
+        "description": "Whether Meta (Facebook) Pixel was detected in raw HTML."
+      },
+      "metaPixelIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique Meta Pixel IDs detected in raw HTML."
+      },
+      "hasGtm": {
+        "type": "boolean",
+        "description": "Whether Google Tag Manager (GTM) was detected in raw HTML."
+      },
+      "gtmIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique GTM container IDs (GTM-XXXXXXX)."
+      },
+      "hasGa4": {
+        "type": "boolean",
+        "description": "Whether Google Analytics 4 (GA4) measurement ID was detected in raw HTML."
+      },
+      "ga4Ids": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique GA4 measurement IDs (G-XXXXXXXXXX)."
+      },
+      "hasGoogleAds": {
+        "type": "boolean",
+        "description": "Whether a Google Ads tag (AW-...) was detected in raw HTML."
+      },
+      "googleAdsIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique Google Ads conversion IDs."
+      },
+      "hasTikTokPixel": {
+        "type": "boolean",
+        "description": "Whether TikTok Pixel was detected in raw HTML."
+      },
+      "tiktokPixelIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique TikTok Pixel IDs."
+      },
+      "hasSnapchatPixel": {
+        "type": "boolean",
+        "description": "Whether Snapchat Pixel was detected in raw HTML."
+      },
+      "snapchatPixelIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Unique Snapchat Pixel IDs."
+      },
+      "hasXPixel": {
+        "type": "boolean",
+        "description": "Whether X (Twitter) Pixel was detected in raw HTML."
+      },
+      "hasClarity": {
+        "type": "boolean",
+        "description": "Whether Microsoft Clarity was detected in raw HTML."
+      },
+      "hasHotjar": {
+        "type": "boolean",
+        "description": "Whether Hotjar was detected in raw HTML."
+      },
+      "hasPinterestTag": {
+        "type": "boolean",
+        "description": "Whether Pinterest Tag was detected in raw HTML."
+      },
+      "totalPlatformsDetected": {
+        "type": "integer",
+        "description": "Count of distinct tracking/analytics platforms detected in raw HTML."
+      },
+      "duplicateTrackingWarnings": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Warnings about duplicate pixel initializations or multiple container IDs."
+      },
+      "gtmDetectedNote": {
+        "type": ["string", "null"],
+        "description": "Explanatory note when GTM is detected, noting additional tags may load dynamically via JS."
+      },
+      "robotsExists": {
+        "type": ["boolean", "null"],
+        "description": "Whether /robots.txt returned HTTP 200."
+      },
+      "gptBotStatus": {
+        "type": ["string", "null"],
+        "description": "robots.txt rule status for GPTBot (allowed, disallowed, not_mentioned)."
+      },
+      "claudeBotStatus": {
+        "type": ["string", "null"],
+        "description": "robots.txt rule status for ClaudeBot (allowed, disallowed, not_mentioned)."
+      },
+      "perplexityBotStatus": {
+        "type": ["string", "null"],
+        "description": "robots.txt rule status for PerplexityBot (allowed, disallowed, not_mentioned)."
+      },
+      "sitemapExists": {
+        "type": ["boolean", "null"],
+        "description": "Whether an XML sitemap was found and returned valid XML."
+      },
+      "sitemapEntryCount": {
+        "type": ["integer", "null"],
+        "description": "Count of <url> or <sitemap> entries inside the fetched sitemap."
+      },
+      "hasLlmsTxt": {
+        "type": ["boolean", "null"],
+        "description": "Whether /llms.txt exists and returns non-HTML text content."
+      },
+      "llmsTxtSizeBytes": {
+        "type": ["integer", "null"],
+        "description": "Size of /llms.txt in bytes."
+      },
+      "hasLlmsFullTxt": {
+        "type": ["boolean", "null"],
+        "description": "Whether /llms-full.txt exists and returns non-HTML text content."
+      },
+      "supportsMarkdownAccept": {
+        "type": ["boolean", "null"],
+        "description": "Whether requesting the URL with Accept: text/markdown returns text/markdown."
+      },
+      "hasMcpServerCard": {
+        "type": ["boolean", "null"],
+        "description": "Whether /.well-known/mcp/server-card.json exists and returns valid JSON."
+      },
+      "issuesCount": {
+        "type": "integer",
+        "description": "Total number of issues recorded for this URL."
+      },
+      "highSeverityIssuesCount": {
+        "type": "integer",
+        "description": "Count of high-severity issues."
+      },
+      "topIssuesSummary": {
+        "type": "string",
+        "description": "Short summary of the top prioritized issues."
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": { "type": "string" },
+            "category": { "type": "string" },
+            "severity": { "type": "string" },
+            "title": { "type": "string" },
+            "details": { "type": "string" },
+            "impact": { "type": "integer" }
+          }
+        },
+        "description": "Prioritized list of findings and score deductions."
+      },
+      "localization": {
+        "type": ["object", "null"],
+        "description": "Detailed localization, RTL, and hreflang inspection results."
+      },
+      "seo": {
+        "type": ["object", "null"],
+        "description": "Detailed technical SEO, meta, Open Graph, and JSON-LD inspection results."
+      },
+      "tracking": {
+        "type": ["object", "null"],
+        "description": "Detailed raw-HTML tracking and pixel detection results."
+      },
+      "aiReadiness": {
+        "type": ["object", "null"],
+        "description": "Detailed robots.txt, sitemap, llms.txt, Markdown negotiation, and MCP server card results."
+      }
+    },
+    "required": [
+      "inputUrl",
+      "auditStatus"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "High-level audit scores, platform detection, tracking flags, TTFB, and top issues.",
+      "transformation": {
+        "fields": [
+          "inputUrl",
+          "finalUrl",
+          "auditStatus",
+          "httpStatus",
+          "platform",
+          "overallScore",
+          "seoScore",
+          "localizationScore",
+          "trackingScore",
+          "aiReadinessScore",
+          "hasLlmsTxt",
+          "hasMetaPixel",
+          "hasGtm",
+          "hasGa4",
+          "ttfbMs",
+          "topIssuesSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Input URL", "format": "link" },
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "auditStatus": { "label": "Status", "format": "text" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "platform": { "label": "Platform", "format": "text" },
+          "overallScore": { "label": "Overall", "format": "number" },
+          "seoScore": { "label": "SEO", "format": "number" },
+          "localizationScore": { "label": "RTL / Loc", "format": "number" },
+          "trackingScore": { "label": "Tracking", "format": "number" },
+          "aiReadinessScore": { "label": "AI Ready", "format": "number" },
+          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "hasMetaPixel": { "label": "Meta Pixel", "format": "boolean" },
+          "hasGtm": { "label": "GTM", "format": "boolean" },
+          "hasGa4": { "label": "GA4", "format": "boolean" },
+          "ttfbMs": { "label": "TTFB (ms)", "format": "number" },
+          "topIssuesSummary": { "label": "Top Issues", "format": "text" }
+        }
+      }
+    },
+    "aiReadiness": {
+      "title": "AI & Crawl Readiness",
+      "description": "robots.txt AI bot directives, llms.txt files, Markdown negotiation, and MCP server card.",
+      "transformation": {
+        "fields": [
+          "finalUrl",
+          "platform",
+          "aiReadinessScore",
+          "robotsExists",
+          "gptBotStatus",
+          "claudeBotStatus",
+          "perplexityBotStatus",
+          "hasLlmsTxt",
+          "llmsTxtSizeBytes",
+          "hasLlmsFullTxt",
+          "supportsMarkdownAccept",
+          "hasMcpServerCard"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "platform": { "label": "Platform", "format": "text" },
+          "aiReadinessScore": { "label": "AI Score", "format": "number" },
+          "robotsExists": { "label": "robots.txt", "format": "boolean" },
+          "gptBotStatus": { "label": "GPTBot", "format": "text" },
+          "claudeBotStatus": { "label": "ClaudeBot", "format": "text" },
+          "perplexityBotStatus": { "label": "PerplexityBot", "format": "text" },
+          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "llmsTxtSizeBytes": { "label": "llms.txt Bytes", "format": "number" },
+          "hasLlmsFullTxt": { "label": "llms-full.txt", "format": "boolean" },
+          "supportsMarkdownAccept": { "label": "Markdown Accept", "format": "boolean" },
+          "hasMcpServerCard": { "label": "MCP Card", "format": "boolean" }
+        }
+      }
+    },
+    "tracking": {
+      "title": "Tracking & Pixels",
+      "description": "Analytics and ad pixels detected in raw HTML, IDs, duplicates, and GTM caveat note.",
+      "transformation": {
+        "fields": [
+          "finalUrl",
+          "platform",
+          "trackingScore",
+          "hasMetaPixel",
+          "metaPixelIds",
+          "hasGtm",
+          "gtmIds",
+          "hasGa4",
+          "ga4Ids",
+          "hasTikTokPixel",
+          "hasSnapchatPixel",
+          "hasXPixel",
+          "hasClarity",
+          "duplicateTrackingWarnings",
+          "gtmDetectedNote"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "platform": { "label": "Platform", "format": "text" },
+          "trackingScore": { "label": "Tracking Score", "format": "number" },
+          "hasMetaPixel": { "label": "Meta Pixel", "format": "boolean" },
+          "metaPixelIds": { "label": "Meta IDs", "format": "array" },
+          "hasGtm": { "label": "GTM", "format": "boolean" },
+          "gtmIds": { "label": "GTM IDs", "format": "array" },
+          "hasGa4": { "label": "GA4", "format": "boolean" },
+          "ga4Ids": { "label": "GA4 IDs", "format": "array" },
+          "hasTikTokPixel": { "label": "TikTok", "format": "boolean" },
+          "hasSnapchatPixel": { "label": "Snapchat", "format": "boolean" },
+          "hasXPixel": { "label": "X Pixel", "format": "boolean" },
+          "hasClarity": { "label": "Clarity", "format": "boolean" },
+          "duplicateTrackingWarnings": { "label": "Duplicate Warnings", "format": "array" },
+          "gtmDetectedNote": { "label": "GTM Note", "format": "text" }
+        }
+      }
+    }
+  }
+}

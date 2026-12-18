@@ -1,0 +1,16 @@
+node_modules/
+storage/
+apify_storage/
+.git/
+.gitignore
+.env
+.env.*
+*.log
+tests/
+docs/
+examples/
+scripts/
+store-assets/
+__pycache__/
+*.pyc
+.tmp/

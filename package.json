@@ -1,0 +1,42 @@
+{
+  "name": "apify-mena-store-auditor",
+  "version": "1.0.0",
+  "description": "Fast, lightweight HTTP-only Apify Actor that audits MENA e-commerce stores for platform, Arabic/RTL localization, technical SEO, Schema, ad tracking pixels, and AI readiness.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test tests/auditor.test.js",
+    "validate": "node scripts/validate.js"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "seo",
+    "ecommerce",
+    "mena",
+    "salla",
+    "zid",
+    "woocommerce",
+    "shopify",
+    "easyorders",
+    "rtl",
+    "tracking",
+    "llms-txt",
+    "ai-readiness"
+  ],
+  "author": "Ahmed Abdelhamed <https://ahmed-abdelhamed.com/>",
+  "homepage": "https://github.com/elalmy/apify-mena-store-auditor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elalmy/apify-mena-store-auditor.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  }
+}

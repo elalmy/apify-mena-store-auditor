@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "mena-store-seo-ai-auditor",
+  "title": "MENA E-Commerce SEO, Tracking & AI Auditor",
+  "description": "Fast HTTP-only auditor for MENA e-commerce stores (Salla, Zid, WooCommerce, Shopify, EasyOrders). Checks RTL/Arabic, SEO, Schema, ad pixels, robots.txt AI bots, llms.txt & AI readiness.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
