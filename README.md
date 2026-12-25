@@ -1,5 +1,7 @@
 # MENA E-Commerce SEO, Tracking & AI Auditor
 
+[![Run on Apify](https://img.shields.io/badge/Apify-Run%20this%20Actor-2ea44f)](https://apify.com/ahmed-abdelhamed/apify-mena-store-auditor)
+
 Fast, lightweight, **HTTP-only** Apify Actor that audits public e-commerce stores and websites across the MENA region (and globally) — single URL or bulk lists of up to **200 URLs** — and outputs clean, structured JSON, CSV, and Excel reports.
 
 Built specifically to catch the checks standard generic SEO crawlers often miss on regional stores: **Salla, Zid, EasyOrders, YouCan, ExpandCart, WooCommerce, Shopify**, **Arabic RTL/language mismatches**, **duplicate ad pixels**, and **AI & LLM readiness** (`robots.txt` AI bots, `/llms.txt`, `/llms-full.txt`, `Accept: text/markdown`, and `/.well-known/mcp/server-card.json`).
@@ -232,5 +234,6 @@ A ready-to-import n8n workflow template is included in the repository at [`examp
 
 Built and maintained by **Ahmed Abdelhamed (أحمد عبد الحميد)**
 - Website: [ahmed-abdelhamed.com](https://ahmed-abdelhamed.com/)
+- Run it on Apify: [apify.com/ahmed-abdelhamed/apify-mena-store-auditor](https://apify.com/ahmed-abdelhamed/apify-mena-store-auditor)
 - Source repository: [github.com/elalmy/apify-mena-store-auditor](https://github.com/elalmy/apify-mena-store-auditor)
 - License: MIT
